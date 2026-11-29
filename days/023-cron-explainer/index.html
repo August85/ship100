@@ -7,6 +7,8 @@
   <meta name="description" content="Type a cron expression and see it in plain English, plus the next 10 runs in your time zone and in UTC.">
   <meta property="og:title" content="Cron Explainer · Day 23 of Ship 100">
   <meta property="og:description" content="Type a cron expression and see it in plain English, plus the next 10 runs in your time zone and in UTC.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,11 +18,82 @@
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="72" height="72">
     <h1>Cron Explainer</h1>
     <p class="lede">Type a cron expression and see it in plain English, plus the next 10 runs in your time zone and in UTC.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section id="app" class="stack">
+      <div class="card">
+        <label for="expr" class="biglabel">Cron expression</label>
+        <input id="expr" class="expr" type="text" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="said tokens">
+        <div id="tokens" class="tokens" aria-hidden="true"></div>
+        <p id="said" class="said" aria-live="polite"></p>
+        <ul id="warnings" class="warnings" hidden></ul>
+        <div class="examples" role="group" aria-label="Examples">
+          <span class="muted">Try:</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="runshead">
+          <h2>Next 10 runs</h2>
+          <label class="tzpick">Schedule's time zone
+            <select id="tzmode">
+              <option value="UTC">UTC (GitHub Actions, most clouds)</option>
+              <option value="local">My time zone</option>
+              <option value="other">Other…</option>
+            </select>
+          </label>
+          <label class="tzpick" id="tzotherwrap" hidden>Time zone
+            <input id="tzother" list="tzlist" placeholder="Europe/Berlin" spellcheck="false" autocomplete="off">
+            <datalist id="tzlist"></datalist>
+          </label>
+        </div>
+        <p id="tznote" class="muted small"></p>
+        <div class="tablewrap">
+          <table class="runs">
+            <thead><tr><th>#</th><th id="th-local">Your time</th><th>UTC</th><th class="rel">When</th></tr></thead>
+            <tbody id="runs"></tbody>
+          </table>
+        </div>
+        <p id="skipped" class="muted small" hidden></p>
+        <div class="row">
+          <button type="button" id="share">Copy link to this schedule</button>
+          <span id="copied" class="muted small" role="status"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Field by field</h2>
+        <div class="tablewrap">
+          <table class="fields">
+            <thead><tr><th>Field</th><th>You wrote</th><th>Means</th></tr></thead>
+            <tbody id="fields"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="card cheat">
+        <summary>Cron cheat sheet</summary>
+        <pre>┌───────────── minute (0–59)
+│ ┌─────────── hour (0–23)
+│ │ ┌───────── day of month (1–31)
+│ │ │ ┌─────── month (1–12 or JAN–DEC)
+│ │ │ │ ┌───── day of week (0–7 or SUN–SAT, 0 and 7 are Sunday)
+│ │ │ │ │
+* * * * *</pre>
+        <dl>
+          <dt><code>*</code></dt><dd>every value</dd>
+          <dt><code>5</code></dt><dd>exactly 5</dd>
+          <dt><code>1-5</code></dt><dd>1 through 5</dd>
+          <dt><code>1,15</code></dt><dd>1 and 15</dd>
+          <dt><code>*/10</code></dt><dd>every 10th, starting at the lowest value</dd>
+          <dt><code>5/10</code></dt><dd>every 10th, starting at 5</dd>
+          <dt><code>@daily</code></dt><dd>shortcuts: @hourly, @daily, @weekly, @monthly, @yearly</dd>
+        </dl>
+        <p class="muted small">When both day of month and day of week are set, cron runs on days that match <em>either</em>. Quartz extras (seconds, L, W, #) aren't standard cron and aren't supported here.</p>
+      </details>
+    </section>
   </main>
 
   <footer class="wrap foot">

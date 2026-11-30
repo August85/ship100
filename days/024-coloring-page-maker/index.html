@@ -7,26 +7,86 @@
   <meta name="description" content="Pick a theme (animals, vehicles, space, food) and print line-art coloring pages, each with its word underneath to learn.">
   <meta property="og:title" content="Coloring Page Maker · Day 24 of Ship 100">
   <meta property="og:description" content="Pick a theme (animals, vehicles, space, food) and print line-art coloring pages, each with its word underneath to learn.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="screen">
   <header class="bar">
     <a class="back" href="../../">Ship 100</a>
     <span class="day">Day 24 / 100</span>
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="72" height="72">
     <h1>Coloring Page Maker</h1>
-    <p class="lede">Pick a theme (animals, vehicles, space, food) and print line-art coloring pages, each with its word underneath to learn.</p>
+    <p class="lede">Pick a theme, pick a picture, print it. Every page has its word underneath, in big letters to color or trace.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section id="app" class="stack">
+      <div class="themes" id="themes" role="group" aria-label="Theme"></div>
+
+      <div class="layout">
+        <div class="card previewcard">
+          <div class="previewtop">
+            <button type="button" id="prev" class="nav" aria-label="Previous picture">‹</button>
+            <span id="count" class="muted small" aria-live="polite"></span>
+            <button type="button" id="next" class="nav" aria-label="Next picture">›</button>
+          </div>
+          <div id="preview" class="preview"></div>
+          <p class="muted small hint">Tap a shape to color it on screen, or just print it blank.</p>
+          <div id="palette" class="palette" role="group" aria-label="Colors"></div>
+          <div class="row">
+            <button type="button" id="clear">Clear colors</button>
+            <button type="button" id="printMine">Print my colored one</button>
+          </div>
+        </div>
+
+        <div class="side stack">
+          <div class="card">
+            <h2>Pictures</h2>
+            <div id="thumbs" class="thumbs"></div>
+          </div>
+
+          <div class="card stack">
+            <h2>Page options</h2>
+            <fieldset>
+              <legend>Word</legend>
+              <label class="pill"><input type="radio" name="case" value="lower"> cat</label>
+              <label class="pill"><input type="radio" name="case" value="title"> Cat</label>
+              <label class="pill"><input type="radio" name="case" value="upper"> CAT</label>
+            </fieldset>
+            <fieldset>
+              <legend>Letters</legend>
+              <label class="pill"><input type="radio" name="letters" value="outline"> To color</label>
+              <label class="pill"><input type="radio" name="letters" value="dotted"> To trace</label>
+              <label class="pill"><input type="radio" name="letters" value="solid"> Solid</label>
+            </fieldset>
+            <fieldset>
+              <legend>Pictures per sheet</legend>
+              <label class="pill"><input type="radio" name="perSheet" value="1"> 1 (big)</label>
+              <label class="pill"><input type="radio" name="perSheet" value="2"> 2 (saves paper)</label>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="nameLine"> Add a “Name:” line</label>
+          </div>
+
+          <div class="card stack printbox">
+            <button type="button" class="primary big" id="printOne">Print</button>
+            <button type="button" id="printTheme">Print the whole theme</button>
+            <p class="muted small">Works with Letter or A4. In the print dialog, pick “Save as PDF” to keep a copy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap foot">
     Built in a day by <a href="https://www.linkedin.com/in/abhimanyu-katyayan/">Abhimanyu Katyayan</a> ·
     <a href="https://github.com/August85/ship100/tree/main/days/024-coloring-page-maker">Source</a>
   </footer>
+  </div>
+
+  <div id="print" class="print" aria-hidden="true"></div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -529,17 +529,17 @@
       "theme": "For people in tech",
       "stack": "web",
       "reuses": [],
-      "status": "building",
+      "status": "shipped",
       "effort": "M",
       "notes": "",
       "slug": "time-zone-overlap",
       "links": {
-        "live": "",
-        "code": "",
+        "live": "https://august85.github.io/ship100/days/025-time-zone-overlap/",
+        "code": "https://github.com/August85/ship100/tree/main/days/025-time-zone-overlap",
         "post": ""
       },
       "day": 25,
-      "shippedAt": null,
+      "shippedAt": "2026-12-01T14:14:11.121Z",
       "createdAt": "2026-11-12"
     },
     {

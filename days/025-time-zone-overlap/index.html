@@ -7,6 +7,7 @@
   <meta name="description" content="Pick your team's cities (say Bay Area, Bengaluru, London) and see shared working hours as a grid, with a &quot;let's meet at&quot; line to copy.">
   <meta property="og:title" content="Time Zone Overlap · Day 25 of Ship 100">
   <meta property="og:description" content="Pick your team's cities (say Bay Area, Bengaluru, London) and see shared working hours as a grid, with a &quot;let's meet at&quot; line to copy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,8 +20,56 @@
     <h1>Time Zone Overlap</h1>
     <p class="lede">Pick your team's cities (say Bay Area, Bengaluru, London) and see shared working hours as a grid, with a &quot;let's meet at&quot; line to copy.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section class="card controls" aria-label="Team and date">
+      <form id="add" class="add" autocomplete="off">
+        <label class="grow">Add a city or time zone
+          <input id="city" list="city-list" placeholder="e.g. Tokyo, Berlin, Asia/Dubai" required>
+        </label>
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <datalist id="city-list"></datalist>
+      <p id="add-msg" class="msg" role="status"></p>
+      <ul id="people" class="people"></ul>
+      <div class="opts">
+        <label>Day <input id="date" type="date"></label>
+        <label>Meeting length
+          <select id="dur">
+            <option value="30">30 min</option><option value="45">45 min</option>
+            <option value="60" selected>1 hour</option><option value="90">90 min</option>
+          </select>
+        </label>
+        <button id="share" type="button">Copy share link</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="grid-h">
+      <div class="grid-head">
+        <h2 id="grid-h">The day, side by side</h2>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw work"></i>Working</span><span><i class="sw edge"></i>Early / late</span><span><i class="sw late"></i>Very early / late</span><span><i class="sw off"></i>Asleep or weekend</span>
+        </div>
+      </div>
+      <p class="muted small">Columns are hours in <b id="anchor-name"></b>. Click a column to pick a meeting time.</p>
+      <p id="overlap" class="overlap" role="status"></p>
+      <div class="scroller" tabindex="0" aria-label="Hour grid, scroll sideways">
+        <table id="grid" class="tz"></table>
+      </div>
+    </section>
+
+    <section class="card meet" aria-labelledby="meet-h">
+      <h2 id="meet-h">Let's meet at</h2>
+      <div class="pick">
+        <label><span>Start, <span id="anchor-name-2"></span> time</span>
+          <select id="start"></select>
+        </label>
+        <div id="suggest" class="suggest" aria-label="Best slots"></div>
+      </div>
+      <ul id="verdict" class="verdict"></ul>
+      <div class="line">
+        <output id="line" aria-live="polite"></output>
+        <button id="copy" class="primary" type="button">Copy</button>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap foot">

@@ -529,7 +529,7 @@
       "theme": "For people in tech",
       "stack": "web",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "time-zone-overlap",
@@ -538,7 +538,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 25,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

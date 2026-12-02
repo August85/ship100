@@ -7,26 +7,80 @@
   <meta name="description" content="Printable flashcards 1–20: a group of pictures to count, the numeral, and the word in English and Hindi.">
   <meta property="og:title" content="Counting Cards Printer · Day 26 of Ship 100">
   <meta property="og:description" content="Printable flashcards 1–20: a group of pictures to count, the numeral, and the word in English and Hindi.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <style id="pagesize">@page { size: A4; margin: 10mm; }</style>
 </head>
 <body>
+  <div class="screen">
   <header class="bar">
     <a class="back" href="../../">Ship 100</a>
     <span class="day">Day 26 / 100</span>
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="72" height="72">
     <h1>Counting Cards Printer</h1>
-    <p class="lede">Printable flashcards 1–20: a group of pictures to count, the numeral, and the word in English and Hindi.</p>
+    <p class="lede">Flashcards from 1 to 20: pictures to count in rows of five, the big numeral, and the word in English and Hindi. Pick a range, print, cut along the dashes.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section class="card controls" aria-label="Card options">
+      <div class="row">
+        <label>From
+          <select id="from"></select>
+        </label>
+        <label>To
+          <select id="to"></select>
+        </label>
+        <label>Cards per page
+          <select id="per">
+            <option value="1">1 (big)</option>
+            <option value="2">2</option>
+            <option value="4" selected>4</option>
+            <option value="6">6 (saves paper)</option>
+          </select>
+        </label>
+        <label>Paper
+          <select id="paper">
+            <option value="A4">A4</option>
+            <option value="Letter">Letter</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Pictures</legend>
+        <div class="pics" id="pics" role="radiogroup" aria-label="Pictures"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>On each card</legend>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="showNum" checked> Numeral</label>
+          <label class="chk"><input type="checkbox" id="showEn" checked> English word</label>
+          <label class="chk"><input type="checkbox" id="showHi" checked> Hindi word (हिंदी)</label>
+          <label class="chk"><input type="checkbox" id="showTr" checked> Hindi in Roman letters</label>
+          <label class="chk"><input type="checkbox" id="showDeva"> Hindi numeral (१, २, ३)</label>
+          <label class="chk"><input type="checkbox" id="outline"> Outline pictures to color in</label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="primary" id="print" type="button">Print cards</button>
+        <span class="muted" id="summary" aria-live="polite"></span>
+      </div>
+    </section>
   </main>
+  </div>
 
+  <div id="sheets" class="sheets" aria-label="Card preview"></div>
+
+  <div class="screen">
   <footer class="wrap foot">
     Built in a day by <a href="https://www.linkedin.com/in/abhimanyu-katyayan/">Abhimanyu Katyayan</a> ·
     <a href="https://github.com/August85/ship100/tree/main/days/026-counting-cards-printer">Source</a>
   </footer>
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

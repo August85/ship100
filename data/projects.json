@@ -550,17 +550,17 @@
       "theme": "Kids 3–6",
       "stack": "web",
       "reuses": [],
-      "status": "building",
+      "status": "shipped",
       "effort": "M",
       "notes": "",
       "slug": "counting-cards-printer",
       "links": {
-        "live": "",
-        "code": "",
+        "live": "https://august85.github.io/ship100/days/026-counting-cards-printer/",
+        "code": "https://github.com/August85/ship100/tree/main/days/026-counting-cards-printer",
         "post": ""
       },
       "day": 26,
-      "shippedAt": null,
+      "shippedAt": "2026-12-02T14:13:11.090Z",
       "createdAt": "2026-11-12"
     },
     {

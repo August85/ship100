@@ -7,6 +7,8 @@
   <meta name="description" content="Paste JSON and get TypeScript types, Swift Codable structs, Kotlin data classes and Python dataclasses. Runs in the browser.">
   <meta property="og:title" content="JSON to Types · Day 27 of Ship 100">
   <meta property="og:description" content="Paste JSON and get TypeScript types, Swift Codable structs, Kotlin data classes and Python dataclasses. Runs in the browser.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,15 +17,54 @@
     <span class="day">Day 27 / 100</span>
   </header>
 
-  <main class="wrap">
+  <main class="wrap wide">
     <h1>JSON to Types</h1>
     <p class="lede">Paste JSON and get TypeScript types, Swift Codable structs, Kotlin data classes and Python dataclasses. Runs in the browser.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section id="app" class="panes">
+      <div class="card pane">
+        <div class="pane-head">
+          <label for="src" class="h">JSON</label>
+          <div class="tools">
+            <button type="button" id="sample">Sample</button>
+            <button type="button" id="format">Format</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+        <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='Paste JSON here, e.g. {"id": 1, "name": "Ada"}'></textarea>
+        <div class="row">
+          <label class="inline" for="rootName">Root type name <input id="rootName" value="Root" maxlength="40" spellcheck="false"></label>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="card pane">
+        <div class="pane-head">
+          <div role="tablist" aria-label="Output language" id="tabs" class="tabs"></div>
+          <div class="tools">
+            <button type="button" id="copy" class="primary">Copy</button>
+            <button type="button" id="download">Download</button>
+          </div>
+        </div>
+        <pre id="out" class="out" role="tabpanel" tabindex="0"><code></code></pre>
+      </div>
+    </section>
+
+    <details class="card notes">
+      <summary>How it decides types</summary>
+      <ul>
+        <li>Every item in an array is merged into one type. A key missing from some items becomes optional; a key that is sometimes <code>null</code> becomes nullable.</li>
+        <li>Whole numbers become <code>Int</code> (<code>Long</code> in Kotlin when bigger than 2,147,483,647). If any item has a decimal, the field is a <code>Double</code>.</li>
+        <li>Objects with exactly the same keys and types share one type. Names come from keys: <code>repos</code> → <code>Repo</code>.</li>
+        <li>Keys are converted to <code>camelCase</code> (Swift, Kotlin) or <code>snake_case</code> (Python), with the original key kept in <code>CodingKeys</code>, <code>@SerialName</code> or <code>from_dict</code>.</li>
+        <li>Mixed or empty values fall back to <code>unknown</code>, <code>JSONValue</code> (a small enum added to the Swift output), <code>JsonElement</code> or <code>Any</code>.</li>
+        <li>Kotlin output uses kotlinx.serialization. Python output uses dataclasses and needs Python 3.9+.</li>
+        <li>Your JSON never leaves this page. The last input is kept in this browser only.</li>
+      </ul>
+    </details>
   </main>
 
-  <footer class="wrap foot">
+  <footer class="wrap wide foot">
     Built in a day by <a href="https://www.linkedin.com/in/abhimanyu-katyayan/">Abhimanyu Katyayan</a> ·
     <a href="https://github.com/August85/ship100/tree/main/days/027-json-to-types">Source</a>
   </footer>

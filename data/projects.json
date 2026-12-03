@@ -571,7 +571,7 @@
       "theme": "For people in tech",
       "stack": "web",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "json-to-types",
@@ -580,7 +580,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 27,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

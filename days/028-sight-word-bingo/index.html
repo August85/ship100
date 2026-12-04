@@ -7,26 +7,120 @@
   <meta name="description" content="Printable bingo cards from the pre-K and kindergarten sight-word lists, a different card for each kid, plus a caller screen that speaks each word.">
   <meta property="og:title" content="Sight-Word Bingo · Day 28 of Ship 100">
   <meta property="og:description" content="Printable bingo cards from the pre-K and kindergarten sight-word lists, a different card for each kid, plus a caller screen that speaks each word.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <style id="pagesize">@page { size: A4; margin: 10mm; }</style>
 </head>
 <body>
+  <div class="screen">
   <header class="bar">
     <a class="back" href="../../">Ship 100</a>
     <span class="day">Day 28 / 100</span>
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="72" height="72">
     <h1>Sight-Word Bingo</h1>
-    <p class="lede">Printable bingo cards from the pre-K and kindergarten sight-word lists, a different card for each kid, plus a caller screen that speaks each word.</p>
+    <p class="lede">Bingo cards from the pre-K and kindergarten sight-word lists. Every kid gets a different card. Then open the caller: it says each word out loud, and checks a card when someone shouts “Bingo!”</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section class="card controls" aria-label="Game setup">
+      <div class="row">
+        <label>Word list
+          <select id="list">
+            <option value="pk">Pre-K (Dolch pre-primer, 40 words)</option>
+            <option value="k">Kindergarten (Dolch primer, 52 words)</option>
+            <option value="both">Both lists (92 words)</option>
+            <option value="custom">My own words</option>
+          </select>
+        </label>
+        <label>Card size
+          <select id="size">
+            <option value="3">3 × 3 (ages 3–4)</option>
+            <option value="4">4 × 4</option>
+            <option value="5">5 × 5 with free middle</option>
+          </select>
+        </label>
+        <label>How many kids
+          <input id="count" type="number" min="1" max="40" step="1" inputmode="numeric">
+        </label>
+        <label>Game code
+          <input id="game" type="text" inputmode="numeric" maxlength="6" autocomplete="off">
+        </label>
+      </div>
+      <label id="customWrap" hidden>Your words (separate with commas, spaces or new lines)
+        <textarea id="custom" rows="3" spellcheck="false" placeholder="cat, dog, mom, dad, sun, …"></textarea>
+      </label>
+      <div class="row">
+        <label>Cards per page
+          <select id="per">
+            <option value="1">1 (big)</option>
+            <option value="2">2 (saves paper)</option>
+          </select>
+        </label>
+        <label>Paper
+          <select id="paper">
+            <option value="A4">A4</option>
+            <option value="Letter">Letter</option>
+          </select>
+        </label>
+        <label class="chk inline"><input type="checkbox" id="color" checked> Colorful header</label>
+      </div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <div class="actions">
+        <button class="primary" id="print" type="button">Print cards</button>
+        <button id="openCaller" type="button">Open the caller</button>
+        <button id="newGame" type="button">New cards</button>
+        <span class="muted" id="summary" aria-live="polite"></span>
+      </div>
+      <p class="muted small">Same game code and settings give the same cards, which is how the caller can check them. Change the code (or press New cards) for a fresh set.</p>
+    </section>
   </main>
+  </div>
 
+  <div id="sheets" class="sheets" aria-label="Card preview"></div>
+
+  <dialog id="caller" class="caller" aria-labelledby="callerTitle">
+    <div class="callbar">
+      <h2 id="callerTitle">Caller</h2>
+      <span class="muted" id="callCount" aria-live="polite"></span>
+      <button id="closeCaller" type="button">Close</button>
+    </div>
+    <div class="callmain">
+      <div class="bigword" id="bigWord" aria-live="assertive">Ready?</div>
+      <div class="callbtns">
+        <button class="primary big" id="next" type="button">Next word <kbd>Space</kbd></button>
+        <button id="again" type="button">Say it again <kbd>R</kbd></button>
+        <label class="chk"><input type="checkbox" id="speak" checked> Speak words</label>
+        <label class="chk"><input type="checkbox" id="spell"> Also spell it out</label>
+      </div>
+      <p class="muted small" id="noVoice" hidden>This browser can't speak, so read each word aloud.</p>
+    </div>
+    <div class="callgrid">
+      <section>
+        <h3>Called so far</h3>
+        <ol class="called" id="called"></ol>
+      </section>
+      <section>
+        <h3>Check a card</h3>
+        <form id="checkForm" class="checkrow">
+          <label>Card number <input id="checkNum" type="number" min="1" inputmode="numeric"></label>
+          <button type="submit">Check</button>
+        </form>
+        <div id="checkOut" aria-live="polite"></div>
+      </section>
+    </div>
+    <div class="callfoot">
+      <button id="restart" type="button">Start over</button>
+    </div>
+  </dialog>
+
+  <div class="screen">
   <footer class="wrap foot">
     Built in a day by <a href="https://www.linkedin.com/in/abhimanyu-katyayan/">Abhimanyu Katyayan</a> ·
     <a href="https://github.com/August85/ship100/tree/main/days/028-sight-word-bingo">Source</a>
   </footer>
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

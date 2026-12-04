@@ -592,17 +592,17 @@
       "theme": "Kids 3–6",
       "stack": "web",
       "reuses": [],
-      "status": "building",
+      "status": "shipped",
       "effort": "M",
       "notes": "",
       "slug": "sight-word-bingo",
       "links": {
-        "live": "",
-        "code": "",
+        "live": "https://august85.github.io/ship100/days/028-sight-word-bingo/",
+        "code": "https://github.com/August85/ship100/tree/main/days/028-sight-word-bingo",
         "post": ""
       },
       "day": 28,
-      "shippedAt": null,
+      "shippedAt": "2026-12-04T14:12:08.466Z",
       "createdAt": "2026-11-12"
     },
     {

@@ -7,6 +7,8 @@
   <meta name="description" content="Pick an SLO and a window and see the downtime you're allowed, plus the burn-rate alert thresholds to set, with a picture of the budget.">
   <meta property="og:title" content="SLO Budget Calculator · Day 29 of Ship 100">
   <meta property="og:description" content="Pick an SLO and a window and see the downtime you're allowed, plus the burn-rate alert thresholds to set, with a picture of the budget.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,10 +19,86 @@
 
   <main class="wrap">
     <h1>SLO Budget Calculator</h1>
-    <p class="lede">Pick an SLO and a window and see the downtime you're allowed, plus the burn-rate alert thresholds to set, with a picture of the budget.</p>
+    <p class="lede">Pick an SLO and a window. See how much downtime you're allowed, which burn-rate alerts to set, and how fast each one eats the budget.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section class="card controls" aria-label="Inputs">
+      <fieldset>
+        <legend>SLO target</legend>
+        <div class="chips" id="sloChips"></div>
+        <label class="inline">Custom <input id="slo" type="number" inputmode="decimal" min="50" max="99.99999" step="any" aria-label="SLO percent"> %</label>
+      </fieldset>
+      <fieldset>
+        <legend>Window</legend>
+        <div class="chips" id="winChips"></div>
+        <label class="inline">Custom <input id="win" type="number" inputmode="numeric" min="1" max="366" step="1" aria-label="Window in days"> days</label>
+      </fieldset>
+      <label class="inline traffic">Traffic <input id="rps" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"> requests / second</label>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat card"><span class="k">Allowed downtime</span><strong id="sBudget">–</strong><span class="sub" id="sBudgetSub"></span></div>
+      <div class="stat card"><span class="k">Per day, on average</span><strong id="sDay">–</strong><span class="sub">if spread evenly</span></div>
+      <div class="stat card"><span class="k">Error budget</span><strong id="sEb">–</strong><span class="sub" id="sEbSub">of requests may fail</span></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>The budget, burning</h2>
+        <p class="muted small">Budget left over the window at each alert's burn rate. Steeper line, faster page.</p>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="Error budget burn-down chart"></div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Alerts to set</h2>
+        <p class="muted small">Multiwindow, multi-burn-rate alerts from the Google SRE Workbook. Each fires when both its long and short window are over the threshold.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="alerts">
+          <thead><tr><th scope="col">Alert</th><th scope="col">Budget spent</th><th scope="col">Windows</th><th scope="col">Burn rate</th><th scope="col">Error rate over</th><th scope="col">Fires in a full outage after</th><th scope="col">Budget gone in</th></tr></thead>
+          <tbody id="alertBody"></tbody>
+        </table>
+      </div>
+      <details class="rules">
+        <summary>Prometheus rules</summary>
+        <div class="grid sel">
+          <label>Bad requests counter <input id="errSel" spellcheck="false" autocomplete="off"></label>
+          <label>All requests counter <input id="totSel" spellcheck="false" autocomplete="off"></label>
+          <label>Service name <input id="svc" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <div class="row"><span class="muted small">Paste into a Prometheus rules file. Check the selectors match your metrics.</span><button id="copy" type="button">Copy YAML</button></div>
+        <pre class="code" id="yaml" tabindex="0"></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Where are you now?</h2>
+        <p class="muted small">Enter how far into the window you are and how much downtime you've had. The pace shows on the chart as a dashed line.</p>
+      </div>
+      <div class="grid now">
+        <label>Days into window <input id="elapsed" type="number" min="0" step="any" placeholder="e.g. 12"></label>
+        <label>Downtime so far, minutes <input id="used" type="number" min="0" step="any" placeholder="e.g. 20"></label>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>Reference</h2></div>
+      <div class="refs">
+        <div>
+          <h3>This SLO over other periods</h3>
+          <table class="ref"><tbody id="periodBody"></tbody></table>
+        </div>
+        <div>
+          <h3>Other SLOs over this window</h3>
+          <table class="ref"><tbody id="ninesBody"></tbody></table>
+        </div>
+      </div>
+      <p class="muted small">Months and quarters are 30 and 91.3 days; a year is 365.25 days. Downtime means time at a 100% error rate. At a 10% error rate the same budget lasts 10× longer.</p>
+    </section>
   </main>
 
   <footer class="wrap foot">

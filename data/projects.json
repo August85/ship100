@@ -634,7 +634,7 @@
       "theme": "Kids 3–6",
       "stack": "web",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "bedtime-story-maker",
@@ -643,7 +643,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 30,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

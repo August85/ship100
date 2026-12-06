@@ -7,6 +7,8 @@
   <meta name="description" content="Pick an animal, a place, a feeling and a lesson to get a 3-minute bedtime story, read aloud with a sleep timer. Works offline from story templates.">
   <meta property="og:title" content="Bedtime Story Maker · Day 30 of Ship 100">
   <meta property="og:description" content="Pick an animal, a place, a feeling and a lesson to get a 3-minute bedtime story, read aloud with a sleep timer. Works offline from story templates.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,11 +19,69 @@
 
   <main class="wrap">
     <h1>Bedtime Story Maker</h1>
-    <p class="lede">Pick an animal, a place, a feeling and a lesson to get a 3-minute bedtime story, read aloud with a sleep timer. Works offline from story templates.</p>
+    <p class="lede">Pick an animal, a place, a feeling and a lesson. Get a 3-minute bedtime story, read aloud, with a sleep timer. No sign-up, works offline.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <form id="picker" class="card" autocomplete="off">
+      <fieldset><legend>1. Who is the story about?</legend><div class="chips" data-group="animal"></div></fieldset>
+      <fieldset><legend>2. Where do they live?</legend><div class="chips" data-group="place"></div></fieldset>
+      <fieldset><legend>3. How do they feel tonight?</legend><div class="chips" data-group="feeling"></div></fieldset>
+      <fieldset><legend>4. What will they learn?</legend><div class="chips" data-group="lesson"></div></fieldset>
+      <label class="name">Who's listening? <span class="muted">(optional, for the last “goodnight”; stays on this device)</span>
+        <input id="child" type="text" maxlength="24" placeholder="A first name">
+      </label>
+      <div class="actions">
+        <button type="submit" class="primary big">Make my story</button>
+        <button type="button" id="surprise">🎲 Surprise me</button>
+      </div>
+    </form>
+
+    <section id="reader" class="night" hidden aria-labelledby="storyTitle">
+      <div class="controls">
+        <button type="button" id="play" class="primary">▶ Read aloud</button>
+        <button type="button" id="stop" aria-label="Stop reading">■ Stop</button>
+        <label>Voice speed
+          <select id="rate">
+            <option value="0.75">Sleepy</option>
+            <option value="0.85" selected>Gentle</option>
+            <option value="1">Normal</option>
+          </select>
+        </label>
+        <label>Sleep timer
+          <select id="timer">
+            <option value="0">Off</option>
+            <option value="5">5 min</option>
+            <option value="10" selected>10 min</option>
+            <option value="15">15 min</option>
+            <option value="20">20 min</option>
+            <option value="30">30 min</option>
+          </select>
+        </label>
+        <label class="voice">Voice <select id="voice"></select></label>
+        <label class="check"><input type="checkbox" id="keepgoing" checked> Keep telling stories until the timer ends</label>
+        <p id="timerLeft" class="timerLeft" aria-live="polite"></p>
+      </div>
+
+      <article class="story">
+        <h2 id="storyTitle"></h2>
+        <p id="storyMeta" class="meta"></p>
+        <div id="storyText"></div>
+      </article>
+
+      <div class="actions after">
+        <button type="button" id="again">🔁 Another version</button>
+        <button type="button" id="dim">🌙 Dim the screen</button>
+        <button type="button" id="copy">🔗 Copy link</button>
+        <button type="button" id="edit">✏️ Change picks</button>
+      </div>
+      <p id="noSpeech" class="note" hidden>This browser can't read aloud, but you can read the story yourself.</p>
+    </section>
   </main>
+
+  <div id="dimmer" class="dimmer" hidden role="button" tabindex="0" aria-label="Tap to brighten the screen">
+    <div class="moon">🌙</div>
+    <p id="dimText">Shh… story time.</p>
+    <p class="small">Tap to brighten</p>
+  </div>
 
   <footer class="wrap foot">
     Built in a day by <a href="https://www.linkedin.com/in/abhimanyu-katyayan/">Abhimanyu Katyayan</a> ·

@@ -30,13 +30,37 @@
     <p class="lede">Shuffles the team order, gives each person 90 seconds with a haptic nudge at 15 seconds left, and keeps a parking-lot list.</p>
 
     <!-- Screenshots go in shots/ (PNG, from the simulator / watch simulator). -->
-    <section class="shots" aria-label="Screenshots"></section>
+    <section class="shots" aria-label="Screenshots">
+      <img src="shots/1-home.jpg" alt="Home screen: a team of six names with checkmarks, Wei marked out today, a 1:30 turn length selected, and a Shuffle and start button for 5 people" loading="lazy">
+      <img src="shots/2-talking.jpg" alt="Timer screen in green: Priya, 0:56 left, Talking, with Sam up next and a big Next button" loading="lazy">
+      <img src="shots/3-wrap-up.jpg" alt="Timer screen in orange: Sam, 0:08 left, Wrap it up, with Lena up next" loading="lazy">
+      <img src="shots/4-recap.jpg" alt="Dark mode recap: 7:00 for 5 people, 2 ran over, a bar per person with over-time bars in red, and two parking lot topics" loading="lazy">
+    </section>
 
     <h2>What it does</h2>
-    <ul></ul>
+    <ul>
+      <li><b>Shuffles who goes first.</b> Tap anyone who's out today and they're skipped. The same person won't open two days in a row.</li>
+      <li><b>90 seconds each</b> (or 1, 2 or 3 minutes). A big ring counts down: green while talking, orange in the last 15 seconds, red once over time.</li>
+      <li><b>A haptic nudge at 15 seconds left</b> and a stronger one at zero, so whoever holds the phone feels it without anyone having to say "time".</li>
+      <li><b>Next, pause, and "not ready, go later"</b>, which moves someone to the back of the queue and keeps the time they've already used.</li>
+      <li><b>A parking lot.</b> Tap the car to park a topic for after standup; it records who raised it and the timer keeps running. Open topics carry over to tomorrow.</li>
+      <li><b>A recap at the end:</b> total time, a bar per person with the time limit marked, who ran over, and a Share button that copies a plain-text summary for Slack.</li>
+      <li>Screen stays awake while it runs. No account, no ads, no tracking, no internet. Your team list stays on your phone.</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>The timer is a small Swift struct with no UI in it: the order, when the current turn started, how much time was banked before a pause, and whether each cue has fired yet.
+      The screen asks it ten times a second what's left and whether a cue is due, and each cue fires once per turn, even if the app was in the background and skipped past both.
+      Times are worked out from the clock, not counted up, so pausing, backgrounding or moving someone to the back never drifts.
+      Ten unit tests cover shuffling, cues, pause, "go later" and the recap text, and a UI test runs a whole three-person standup.</p>
 
     <h2>Try it</h2>
-    <ol class="steps"></ol>
+    <ol class="steps">
+      <li>Clone <a href="https://github.com/August85/ship100">August85/ship100</a> and open <code>days/031-standup-timer/app</code>.</li>
+      <li>Run <code>xcodegen</code> (install with <code>brew install xcodegen</code>), then open <code>StandupTimer.xcodeproj</code>.</li>
+      <li>Pick your iPhone (haptics don't play in the simulator) and press Run. Needs iOS 17 or later.</li>
+    </ol>
+    <p class="muted">TestFlight link coming soon.</p>
   </main>
 
   <footer class="wrap foot">

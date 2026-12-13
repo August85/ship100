@@ -655,17 +655,17 @@
       "theme": "For people in tech",
       "stack": "ios",
       "reuses": [],
-      "status": "building",
+      "status": "shipped",
       "effort": "M",
       "notes": "",
       "slug": "standup-timer",
       "links": {
-        "live": "",
-        "code": "",
+        "live": "https://august85.github.io/ship100/days/031-standup-timer/",
+        "code": "https://github.com/August85/ship100/tree/main/days/031-standup-timer",
         "post": ""
       },
       "day": 31,
-      "shippedAt": null,
+      "shippedAt": "2026-12-13T21:10:45.374Z",
       "createdAt": "2026-11-12"
     },
     {

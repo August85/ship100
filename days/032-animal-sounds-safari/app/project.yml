@@ -28,3 +28,30 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    scheme:
+      testTargets:
+        - AnimalSoundsSafariTests
+        - AnimalSoundsSafariUITests
+  AnimalSoundsSafariTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: AnimalSoundsSafari
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.ak.ship100.animalsoundssafari.tests
+  AnimalSoundsSafariUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: AnimalSoundsSafari
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.ak.ship100.animalsoundssafari.uitests
+        TEST_TARGET_NAME: AnimalSoundsSafari

@@ -676,17 +676,17 @@
       "theme": "Kids 3–6",
       "stack": "ios",
       "reuses": [],
-      "status": "building",
+      "status": "shipped",
       "effort": "M",
       "notes": "",
       "slug": "animal-sounds-safari",
       "links": {
-        "live": "",
-        "code": "",
+        "live": "https://august85.github.io/ship100/days/032-animal-sounds-safari/",
+        "code": "https://github.com/August85/ship100/tree/main/days/032-animal-sounds-safari",
         "post": ""
       },
       "day": 32,
-      "shippedAt": null,
+      "shippedAt": "2026-12-14T14:16:07.961Z",
       "createdAt": "2026-11-12"
     },
     {

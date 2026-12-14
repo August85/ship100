@@ -30,13 +30,36 @@
     <p class="lede">Tap animals to hear their name and sound, then play &quot;find the cow&quot;. Made for 3-year-olds: no reading needed, no ads, no links out.</p>
 
     <!-- Screenshots go in shots/ (PNG, from the simulator / watch simulator). -->
-    <section class="shots" aria-label="Screenshots"></section>
+    <section class="shots" aria-label="Screenshots">
+      <img src="shots/1-explore.jpg" alt="The safari grid: fifteen animal tiles in soft colours on a sky-blue to grass-green background, with a Moo! bubble over the cow and an orange magnifier button at the top" loading="lazy">
+      <img src="shots/2-find.jpg" alt="Find the animal: a big purple ear button above three tiles, a monkey, a cow and a duck. The duck says Quack! Five empty stars at the top" loading="lazy">
+      <img src="shots/3-done.jpg" alt="End of a round: a gold trophy, three big gold stars, balloons and party poppers, and a round orange play-again button" loading="lazy">
+      <img src="shots/4-find-dark.jpg" alt="Dark mode night safari with a moon: the ear button above a horse, a frog and a mouse" loading="lazy">
+    </section>
 
     <h2>What it does</h2>
-    <ul></ul>
+    <ul>
+      <li><b>15 animals to tap:</b> cow, pig, sheep, horse, chicken, duck, dog, cat, mouse, frog, owl, bee, lion, elephant and monkey. Each one bounces, shows its sound in a bubble, and says its name and sound out loud.</li>
+      <li><b>A voice for every animal:</b> the sound is spoken in its own pitch and speed, so the cow is deep and slow and the mouse is high and quick.</li>
+      <li><b>"Find the cow":</b> the voice asks "Where is the cow? Moo!" and the child taps one of three big tiles (four later on). Five finds make a round, then a trophy and up to three stars.</li>
+      <li><b>No wrong answers, just another go:</b> tap the pig by mistake and it oinks, then the voice asks for the cow again.</li>
+      <li><b>No reading needed:</b> every button is a picture. A big ear button says the question again.</li>
+      <li>Daytime savanna in light mode, night safari in dark mode. Plays sound even when the phone is on silent.</li>
+      <li>No ads, no links out, no account, no tracking, no internet needed.</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>The animals are a short list in the app: emoji, name, the words for the sound, and a voice pitch and speed. Apple's built-in speech reads the name in a normal voice
+      and the sound in the animal's voice, so there are no audio files and nothing is downloaded. The game picks five different animals per round and fills the other tiles
+      with random animals, never repeating the one just found. It runs on a seeded random generator, so tests can replay 200 rounds and check every one. A UI test plays a full round by tapping.</p>
 
     <h2>Try it</h2>
-    <ol class="steps"></ol>
+    <ol class="steps">
+      <li>Clone <a href="https://github.com/August85/ship100">August85/ship100</a> and open <code>days/032-animal-sounds-safari/app</code>.</li>
+      <li>Run <code>xcodegen</code> (install with <code>brew install xcodegen</code>), then open <code>AnimalSoundsSafari.xcodeproj</code>.</li>
+      <li>Pick an iPhone simulator or your own phone and press Run. Needs iOS 17 or later. Turn the volume up.</li>
+    </ol>
+    <p class="muted">TestFlight link coming soon.</p>
   </main>
 
   <footer class="wrap foot">

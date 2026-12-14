@@ -676,7 +676,7 @@
       "theme": "Kids 3–6",
       "stack": "ios",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "animal-sounds-safari",
@@ -685,7 +685,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 32,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

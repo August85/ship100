@@ -7,6 +7,7 @@
   <meta name="description" content="Paste raw logs. Lines are grouped by pattern (IDs and numbers masked) with counts and a level histogram, so the one new error stands out.">
   <meta property="og:title" content="Log Pattern Grouper · Day 33 of Ship 100">
   <meta property="og:description" content="Paste raw logs. Lines are grouped by pattern (IDs and numbers masked) with counts and a level histogram, so the one new error stands out.">
+  <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,11 +17,54 @@
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="64" height="64">
     <h1>Log Pattern Grouper</h1>
     <p class="lede">Paste raw logs. Lines are grouped by pattern (IDs and numbers masked) with counts and a level histogram, so the one new error stands out.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section class="card input">
+      <label for="log">Log
+        <textarea id="log" rows="10" spellcheck="false" autocomplete="off" placeholder="Paste log lines here, or drop a .log file"></textarea>
+      </label>
+      <details id="baseDetails">
+        <summary>Compare with a baseline (optional)</summary>
+        <label for="base">Yesterday's log, or one from before the deploy. Patterns that aren't in it get a <b class="tag new">new</b> tag.
+          <textarea id="base" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste an older log"></textarea>
+        </label>
+      </details>
+      <div class="row">
+        <button id="sample" type="button" class="primary">Try a sample</button>
+        <label class="file btn">Open file<input id="file" type="file" accept=".log,.txt,.json,.jsonl,text/*"></label>
+        <button id="clear" type="button">Clear</button>
+        <span class="muted small">Runs in your browser. Nothing is uploaded.</span>
+      </div>
+    </section>
+
+    <section id="out" hidden>
+      <p id="stats" class="stats" aria-live="polite"></p>
+      <div class="card">
+        <h2>Levels</h2>
+        <p class="muted small">Click a level to hide or show it.</p>
+        <div id="hist" class="hist" role="group" aria-label="Filter by level"></div>
+      </div>
+
+      <div class="toolbar">
+        <label>Sort
+          <select id="sort">
+            <option value="standout">Stand-out first</option>
+            <option value="count">Most frequent</option>
+            <option value="first">First seen</option>
+            <option value="last">Newest first</option>
+          </select>
+        </label>
+        <label class="grow">Filter
+          <input id="q" type="search" placeholder="Text in pattern">
+        </label>
+        <button id="copy" type="button">Copy as Markdown</button>
+      </div>
+      <p class="muted small legend">Masked: <code>&lt;n&gt;</code> number, <code>&lt;id&gt;</code> id, <code>&lt;hex&gt;</code> hash, <code>&lt;uuid&gt;</code>, <code>&lt;ip&gt;</code>, <code>&lt;ts&gt;</code> time, <code>"&lt;str&gt;"</code> quoted text. The bar strip shows where in the log each pattern appears.</p>
+      <ol id="groups" class="groups"></ol>
+      <button id="more" type="button" hidden>Show all</button>
+    </section>
   </main>
 
   <footer class="wrap foot">

@@ -697,7 +697,7 @@
       "theme": "For people in tech",
       "stack": "web",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "log-pattern-grouper",
@@ -706,7 +706,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 33,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

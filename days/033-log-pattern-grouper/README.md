@@ -31,7 +31,8 @@ Masked tokens: ISO timestamps and times, URLs, emails, UUIDs, IPv4/IPv6 (with po
 - Only comma-separated runs of the same mask collapse (`ids <n>…`); space-separated numbers stay, since `200 in 35ms` is meaningful structure.
 - Short letter+digit words (`http2`, `utf8`, `v2`) are left alone; ids need a `-`/`_` or 12+ characters.
 - Large inputs (>1.5 MB) aren't saved to `localStorage`. 50,000 lines group in under 100 ms in Node.
-- **Not checked in a browser this run:** the automated run wasn't allowed to start the local preview server. Logic is covered by `node test.mjs`, the scripts pass `node --check`, and every element id the script uses exists in the page. Needs a quick manual look (desktop + 375px, light/dark).
+- Checked on the live page after shipping (the automated run wasn't allowed to start a local preview server): sample flow, level filter, 375px dark mode, no console errors, no horizontal scroll. Logic is covered by `node test.mjs`.
+- Changing a filter or sort re-renders the list, which closes any expanded pattern. Fine for now.
 
 ## What's next
 - Merge patterns that differ by one word (Drain-style token tree), with a similarity slider.

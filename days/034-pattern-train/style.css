@@ -32,3 +32,83 @@ input, select, textarea { font: inherit; color: var(--text); background: var(--s
 label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 .muted { color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+/* ---- Pattern Train ---- */
+:root { --accent: #d9480f; --sky: #dff1ff; --grass: #b7e4a0; --rail: #8a6a4f; --car: #fff7e8; --car-line: #e2c79a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --accent: #ff8a3d; --sky: #16263a; --grass: #1f3a22; --rail: #6d5440; --car: #2a2620; --car-line: #5b4a32; }
+}
+.appicon { display: block; border-radius: 22%; margin: 24px 0 0; }
+h1 { margin-top: 12px; }
+.game { padding: 16px; user-select: none; -webkit-user-select: none; }
+.hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 12px; }
+.round { font-size: 15px; }
+.kind { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+.stars { flex: 1; min-width: 60px; font-size: 18px; letter-spacing: 1px; color: #f5b400; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tools { display: flex; gap: 6px; }
+.tools button { width: 44px; height: 44px; padding: 0; font-size: 20px; border-radius: 12px; }
+.tools button[aria-pressed="false"] { opacity: .45; }
+button:focus-visible, .car:focus-visible, .piece:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.scene { position: relative; overflow: hidden; border-radius: 14px; background: linear-gradient(var(--sky) 0 72%, var(--grass) 72%); padding: 40px 8px 26px; }
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.cloud { position: absolute; width: 70px; height: 22px; border-radius: 20px; background: rgba(255,255,255,.75); }
+.cloud::before { content: ""; position: absolute; width: 34px; height: 30px; border-radius: 50%; background: inherit; left: 14px; top: -14px; }
+.c1 { left: 12%; top: 12px; } .c2 { right: 10%; top: 22px; transform: scale(.7); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cloud { background: rgba(255,255,255,.12); } }
+
+.train { position: relative; display: flex; align-items: flex-end; gap: 4px; justify-content: center; transition: transform 1.3s cubic-bezier(.5,0,.75,0); }
+.train.leaving { transform: translateX(-130%); }
+.train.arriving { transition: none; transform: translateX(130%); }
+.train.settle { transition: transform 1s cubic-bezier(.2,.8,.3,1); transform: none; }
+.engine { flex: 0 0 auto; width: clamp(54px, 15vw, 96px); order: -1; }
+.engine svg { display: block; width: 100%; height: auto; }
+.puff { position: absolute; left: 0; top: -30px; width: 18px; height: 18px; border-radius: 50%; background: #fff; opacity: 0; }
+.train.leaving .puff { animation: puff .9s ease-out infinite; }
+@keyframes puff { 0% { opacity: .9; transform: translate(14px, 18px) scale(.4); } 100% { opacity: 0; transform: translate(40px, -24px) scale(1.6); } }
+
+.car { position: relative; flex: 1 1 0; min-width: 0; max-width: 84px; aspect-ratio: 1 / 1.05; background: var(--car); border: 2px solid var(--car-line); border-radius: 10px 10px 6px 6px; display: grid; place-items: center; padding: 6px 6px 12px; }
+.car::before, .car::after { content: ""; position: absolute; bottom: -9px; width: 30%; aspect-ratio: 1; max-width: 16px; border-radius: 50%; background: #3d3a36; border: 3px solid #8b8680; box-sizing: border-box; }
+.car::before { left: 12%; } .car::after { right: 12%; }
+.car .hitch { position: absolute; right: -6px; bottom: 6px; width: 8px; height: 4px; background: var(--rail); }
+.car svg { width: 100%; height: auto; display: block; }
+.car.empty { border-style: dashed; border-color: var(--muted); background: transparent; cursor: pointer; }
+.car.empty .q { font-weight: 800; font-size: clamp(18px, 5vw, 30px); color: var(--muted); }
+.car.target { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); animation: glow 1.4s ease-in-out infinite; }
+.car.over { background: color-mix(in srgb, var(--accent) 18%, transparent); transform: translateY(-4px); }
+.car.pop svg { animation: pop .35s ease-out; }
+.car.shake { animation: shake .4s ease-in-out; }
+@keyframes glow { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 12%, transparent); } }
+@keyframes pop { 0% { transform: scale(.3); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.track { position: absolute; left: 0; right: 0; bottom: 12px; height: 6px; background: var(--rail); box-shadow: 0 8px 0 -2px color-mix(in srgb, var(--rail) 50%, transparent); }
+.track::after { content: ""; position: absolute; inset: 6px 0 -8px; background: repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); opacity: .7; }
+
+.prompt { text-align: center; font-size: 20px; font-weight: 650; margin: 14px 0 10px; min-height: 1.6em; }
+.palette { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.piece { width: 76px; height: 76px; padding: 8px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface-2); touch-action: none; cursor: grab; transition: transform .15s; }
+.piece:hover { transform: translateY(-2px); }
+.piece svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.piece.hint { animation: wiggle .8s ease-in-out infinite; border-color: var(--accent); }
+.piece.lifted { opacity: .35; }
+@keyframes wiggle { 25% { transform: rotate(-8deg) scale(1.06); } 75% { transform: rotate(8deg) scale(1.06); } }
+.ghost { position: fixed; z-index: 10; width: 72px; height: 72px; pointer-events: none; transform: translate(-50%, -50%) scale(1.1); filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)); }
+.ghost svg { width: 100%; height: 100%; }
+.ghost.back { transition: left .25s ease-in, top .25s ease-in, opacity .25s; opacity: 0; }
+
+.grownups { margin-top: 16px; }
+.grownups summary { cursor: pointer; font-weight: 650; }
+.grownups p { color: var(--muted); font-size: 15px; }
+
+@media (max-width: 480px) {
+  .game { padding: 12px; }
+  .scene { padding: 36px 4px 24px; }
+  .train { gap: 3px; }
+  .car { padding: 4px 4px 10px; border-radius: 8px 8px 5px 5px; }
+  .piece { width: 68px; height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .train, .train.settle { transition: none; }
+  .car.target, .piece.hint, .train.leaving .puff { animation: none; }
+}

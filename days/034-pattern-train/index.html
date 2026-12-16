@@ -7,6 +7,8 @@
   <meta name="description" content="Drag shapes and colors onto a train to finish AB, ABB and ABC patterns. It gets a little harder each round.">
   <meta property="og:title" content="Pattern Train · Day 34 of Ship 100">
   <meta property="og:description" content="Drag shapes and colors onto a train to finish AB, ABB and ABC patterns. It gets a little harder each round.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,11 +18,39 @@
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="72" height="72">
     <h1>Pattern Train</h1>
-    <p class="lede">Drag shapes and colors onto a train to finish AB, ABB and ABC patterns. It gets a little harder each round.</p>
+    <p class="lede">The train can't leave until its pattern is finished. Drag the right shape into each empty car and off it goes. It gets a little harder each round.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section id="app" class="card game" aria-label="Pattern Train game">
+      <div class="hud">
+        <div class="round">Round <b id="round">1</b> <span id="kind" class="kind"></span></div>
+        <div class="stars" id="stars" role="img" aria-label="Trains finished: 0"></div>
+        <div class="tools">
+          <button id="hear" type="button" title="Hear the pattern" aria-label="Hear the pattern">🔊</button>
+          <button id="voice" type="button" aria-pressed="true" title="Voice and sounds on or off" aria-label="Voice and sounds">🗣️</button>
+          <button id="skip" type="button" title="A different train" aria-label="A different train">↻</button>
+        </div>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="sky" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span></div>
+        <div class="train" id="train" role="list" aria-label="The train"></div>
+        <div class="track" aria-hidden="true"></div>
+      </div>
+
+      <p class="prompt" id="prompt" aria-live="polite">What comes next?</p>
+
+      <div class="palette" id="palette" role="group" aria-label="Pieces to put on the train"></div>
+    </section>
+
+    <details class="card grownups">
+      <summary>For grown-ups</summary>
+      <p>Pattern Train practices spotting and extending repeating patterns, the AB, ABB and ABC patterns taught in pre-K and kindergarten math. Drag a piece onto an empty car, or tap a piece to drop it into the glowing car. Tap a different empty car first to fill that one instead. Keyboard works too: Tab to a piece and press Enter.</p>
+      <p>Every two finished trains it moves up a step: AB with two choices, AB with three, AAB and ABB, ABC, two empty cars, gaps in the middle, then look-alike pieces. Wrong pieces just bounce back; after two misses the right piece starts to wiggle. No timer, nothing to lose.</p>
+      <p>Inside a pattern, shape and color always change together, so color-blind kids can follow the shapes. Nothing is collected; only the current step is saved on this device.</p>
+      <p><button id="reset" type="button">Start over from step 1</button></p>
+    </details>
   </main>
 
   <footer class="wrap foot">

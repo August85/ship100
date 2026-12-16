@@ -718,7 +718,7 @@
       "theme": "Kids 3–6",
       "stack": "web",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "pattern-train",
@@ -727,7 +727,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 34,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

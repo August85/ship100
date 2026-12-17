@@ -7,6 +7,8 @@
   <meta name="description" content="A coding-interview timer that walks you through clarify, approach, code and test, with spoken nudges and a self-score at the end.">
   <meta property="og:title" content="Mock Interview Clock · Day 35 of Ship 100">
   <meta property="og:description" content="A coding-interview timer that walks you through clarify, approach, code and test, with spoken nudges and a self-score at the end.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,8 +21,105 @@
     <h1>Mock Interview Clock</h1>
     <p class="lede">A coding-interview timer that walks you through clarify, approach, code and test, with spoken nudges and a self-score at the end.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <!-- Setup -->
+    <section id="setup" class="card">
+      <h2>Set up the round</h2>
+      <div class="presets" role="group" aria-label="Interview length">
+        <button type="button" data-total="30">30 min</button>
+        <button type="button" data-total="45">45 min</button>
+        <button type="button" data-total="60">60 min</button>
+      </div>
+
+      <div class="split" id="split"></div>
+      <p class="muted small" id="splitTotal"></p>
+
+      <div class="problem">
+        <div class="row-head">
+          <h3>Problem</h3>
+          <button type="button" id="shuffle" class="ghost">Pick another</button>
+        </div>
+        <label class="inline">Difficulty
+          <select id="level">
+            <option value="any">Any</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <p id="problemText" class="problem-text"></p>
+        <details>
+          <summary>Use my own problem instead</summary>
+          <textarea id="ownProblem" rows="3" placeholder="Paste or type the problem you want to practise"></textarea>
+        </details>
+      </div>
+
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="voice" checked> Spoken nudges</label>
+        <label class="check"><input type="checkbox" id="chime" checked> Chime at phase changes</label>
+      </div>
+
+      <button type="button" id="start" class="primary big">Start interview</button>
+      <p class="muted small">Keys while running: <kbd>Space</kbd> pause, <kbd>N</kbd> next phase, <kbd>Esc</kbd> end.</p>
+    </section>
+
+    <!-- Running -->
+    <section id="run" class="card" hidden>
+      <ol class="track" id="track" aria-label="Phases"></ol>
+      <div class="clock-wrap">
+        <p class="phase-name" id="phaseName">Clarify</p>
+        <p class="clock" id="clock">00:00</p>
+        <p class="muted" id="clockSub">left in this phase</p>
+        <div class="bar-outer" aria-hidden="true"><div class="bar-inner" id="phaseBar"></div></div>
+        <p class="overall" id="overall"></p>
+      </div>
+      <p class="sr-only" id="announce" aria-live="polite"></p>
+
+      <div class="controls">
+        <button type="button" id="pause">Pause</button>
+        <button type="button" id="next" class="primary">Next phase →</button>
+        <button type="button" id="end" class="danger-btn">End</button>
+      </div>
+
+      <details class="problem-run" open>
+        <summary>Problem</summary>
+        <p id="runProblem"></p>
+      </details>
+
+      <div class="tips">
+        <h3 id="tipsTitle">Do this now</h3>
+        <ul id="tips"></ul>
+      </div>
+    </section>
+
+    <!-- Score -->
+    <section id="score" class="card" hidden>
+      <h2>How did it go?</h2>
+      <table class="times">
+        <thead><tr><th>Phase</th><th>Planned</th><th>Actual</th><th><span class="sr-only">Difference</span></th></tr></thead>
+        <tbody id="timesBody"></tbody>
+      </table>
+
+      <h3>Score yourself</h3>
+      <p class="muted small">1 = struggled, 4 = would pass a real round. Be honest; nobody else sees this.</p>
+      <div id="rubric" class="rubric"></div>
+      <label>One thing to do better next time
+        <textarea id="note" rows="2"></textarea>
+      </label>
+      <div class="score-foot">
+        <p class="total" id="totalScore"></p>
+        <button type="button" id="save" class="primary">Save and finish</button>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="history" class="card" hidden>
+      <div class="row-head">
+        <h2>Past rounds</h2>
+        <button type="button" id="clear" class="ghost">Clear</button>
+      </div>
+      <p class="muted small">Kept only in this browser.</p>
+      <ul id="historyList" class="history"></ul>
+    </section>
   </main>
 
   <footer class="wrap foot">

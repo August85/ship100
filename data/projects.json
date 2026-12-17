@@ -739,7 +739,7 @@
       "theme": "For people in tech",
       "stack": "web",
       "reuses": [],
-      "status": "idea",
+      "status": "building",
       "effort": "M",
       "notes": "",
       "slug": "mock-interview-clock",
@@ -748,7 +748,7 @@
         "code": "",
         "post": ""
       },
-      "day": null,
+      "day": 35,
       "shippedAt": null,
       "createdAt": "2026-11-12"
     },

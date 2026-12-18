@@ -7,6 +7,8 @@
   <meta name="description" content="Drawn faces showing eight feelings: a &quot;how does she feel?&quot; game, plus a printable feelings chart for the fridge.">
   <meta property="og:title" content="Feelings Faces · Day 36 of Ship 100">
   <meta property="og:description" content="Drawn faces showing eight feelings: a &quot;how does she feel?&quot; game, plus a printable feelings chart for the fridge.">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,11 +18,66 @@
   </header>
 
   <main class="wrap">
+    <img class="appicon" src="icon.png" alt="" width="72" height="72">
     <h1>Feelings Faces</h1>
-    <p class="lede">Drawn faces showing eight feelings: a &quot;how does she feel?&quot; game, plus a printable feelings chart for the fridge.</p>
+    <p class="lede">Eight drawn faces for eight big feelings. Play "how does she feel?", meet each feeling, and print a feelings chart for the fridge.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-play" aria-controls="panel-play" aria-selected="true">🎲 Play</button>
+      <button role="tab" id="tab-meet" aria-controls="panel-meet" aria-selected="false" tabindex="-1">👀 Meet the feelings</button>
+      <button role="tab" id="tab-chart" aria-controls="panel-chart" aria-selected="false" tabindex="-1">🖨️ Fridge chart</button>
+    </div>
+
+    <!-- PLAY -->
+    <section id="panel-play" class="card panel" role="tabpanel" aria-labelledby="tab-play">
+      <div class="hud">
+        <div class="level">Level <b id="level">1</b> <span id="levelName" class="muted"></span></div>
+        <div class="stars" id="stars" role="img" aria-label="Stars: 0 of 5"></div>
+        <div class="tools">
+          <button id="hear" type="button" title="Hear it again" aria-label="Hear it again">🔊</button>
+          <button id="sound" type="button" aria-pressed="true" title="Turn sound off">🔈 On</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="scene" id="scene"></div>
+        <p class="prompt" id="prompt"></p>
+        <p class="after" id="after"></p>
+      </div>
+
+      <div class="choices" id="choices" role="group" aria-label="Pick a face"></div>
+      <div class="nextrow"><button id="next" class="primary big" type="button" hidden>Next ▶</button></div>
+
+      <details class="grownups">
+        <summary>For grown-ups</summary>
+        <p class="muted">Level 1 is "find the sad face". Level 2 tells a tiny story and asks how the child in it feels. Level 3 mixes both with four faces. Five stars moves up a level. A wrong tap just says which face it was; there's nothing to lose. After each story, try asking: <em>"When did you feel like that?"</em></p>
+        <button id="reset" type="button">Start over from level 1</button>
+      </details>
+    </section>
+
+    <!-- MEET -->
+    <section id="panel-meet" class="card panel" role="tabpanel" aria-labelledby="tab-meet" hidden>
+      <p class="muted center">Tap a face to hear its name and what it looks like.</p>
+      <div class="meetgrid" id="meetgrid"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </section>
+
+    <!-- CHART -->
+    <section id="panel-chart" class="card panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
+      <div class="chartopts noprint">
+        <label>Chart title
+          <input id="ctitle" type="text" maxlength="40" value="How do I feel?">
+        </label>
+        <fieldset class="tones">
+          <legend>Faces</legend>
+          <div id="toneRow" class="tonerow"></div>
+        </fieldset>
+        <label class="check"><input id="ctips" type="checkbox" checked> Add "I can…" tips</label>
+        <label class="check"><input id="ctoday" type="checkbox" checked> Add a "Today I feel" line</label>
+        <button id="print" class="primary" type="button">🖨️ Print the chart</button>
+      </div>
+      <div id="chart" class="chart"></div>
+    </section>
   </main>
 
   <footer class="wrap foot">

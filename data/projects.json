@@ -760,17 +760,17 @@
       "theme": "Kids 3–6",
       "stack": "web",
       "reuses": [],
-      "status": "building",
+      "status": "shipped",
       "effort": "M",
       "notes": "",
       "slug": "feelings-faces",
       "links": {
-        "live": "",
-        "code": "",
+        "live": "https://august85.github.io/ship100/days/036-feelings-faces/",
+        "code": "https://github.com/August85/ship100/tree/main/days/036-feelings-faces",
         "post": ""
       },
       "day": 36,
-      "shippedAt": null,
+      "shippedAt": "2026-12-18T14:14:39.890Z",
       "createdAt": "2026-11-12"
     },
     {

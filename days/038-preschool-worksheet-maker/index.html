@@ -7,7 +7,11 @@
   <meta name="description" content="Make printable worksheets: tracing lines, matching pairs, &quot;circle the bigger one&quot; and count-and-color. A new sheet every click.">
   <meta property="og:title" content="Preschool Worksheet Maker · Day 38 of Ship 100">
   <meta property="og:description" content="Make printable worksheets: tracing lines, matching pairs, &quot;circle the bigger one&quot; and count-and-color. A new sheet every click.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/andika@5.3.1/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/andika@5.3.1/700.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
+  <style id="page-size">@page { size: letter; margin: 0.4in; }</style>
 </head>
 <body>
   <header class="bar">
@@ -17,10 +21,50 @@
 
   <main class="wrap">
     <h1>Preschool Worksheet Maker</h1>
-    <p class="lede">Make printable worksheets: tracing lines, matching pairs, &quot;circle the bigger one&quot; and count-and-color. A new sheet every click.</p>
+    <p class="lede">Printable worksheets for ages 3–6: tracing lines, matching pairs, “circle the bigger one” and count-and-color. A new sheet every click.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section id="controls" class="card controls" aria-label="Worksheet options">
+      <fieldset class="seg">
+        <legend>Worksheet</legend>
+        <label><input type="radio" name="type" value="trace" checked><span>✏️ Tracing</span></label>
+        <label><input type="radio" name="type" value="match"><span>🔗 Matching</span></label>
+        <label><input type="radio" name="type" value="bigger"><span>🐘 Bigger</span></label>
+        <label><input type="radio" name="type" value="count"><span>🖍️ Count &amp; color</span></label>
+        <label><input type="radio" name="type" value="mix"><span>🎲 Mix</span></label>
+      </fieldset>
+
+      <div class="row">
+        <fieldset class="seg">
+          <legend>Level</legend>
+          <label><input type="radio" name="level" value="easy" checked><span>Ages 3–4</span></label>
+          <label><input type="radio" name="level" value="hard"><span>Ages 5–6</span></label>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Paper</legend>
+          <label><input type="radio" name="paper" value="letter" checked><span>Letter</span></label>
+          <label><input type="radio" name="paper" value="a4"><span>A4</span></label>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Sheets</legend>
+          <label><input type="radio" name="pages" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="pages" value="3"><span>3</span></label>
+          <label><input type="radio" name="pages" value="5"><span>5</span></label>
+        </fieldset>
+      </div>
+
+      <div class="row end">
+        <label class="name">Child's name <span class="muted">(optional, stays on this device)</span>
+          <input id="name" type="text" maxlength="24" autocomplete="off" placeholder="Blank = a write-in line">
+        </label>
+        <div class="actions">
+          <button id="new" class="primary" type="button">New sheet <kbd>N</kbd></button>
+          <button id="print" type="button">Print <kbd>P</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint muted" id="status" aria-live="polite"></p>
+    <section id="sheets" class="sheets" aria-label="Worksheet preview"></section>
   </main>
 
   <footer class="wrap foot">

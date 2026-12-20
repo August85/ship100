@@ -32,3 +32,34 @@ input, select, textarea { font: inherit; color: var(--text); background: var(--s
 label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 .muted { color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+/* ---- Day 38: worksheet maker ---- */
+.controls { display: grid; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.row.end { justify-content: space-between; }
+fieldset.seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+fieldset.seg legend { font-size: 13px; color: var(--muted); padding: 0; margin-bottom: 6px; width: 100%; }
+fieldset.seg label { display: inline-block; color: var(--text); font-size: 15px; }
+fieldset.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+fieldset.seg span { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); cursor: pointer; user-select: none; }
+fieldset.seg input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+fieldset.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.name { flex: 1 1 240px; }
+.name input { width: 100%; }
+.actions { display: flex; gap: 8px; }
+kbd { font: 11px ui-monospace, monospace; opacity: .7; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+button:focus-visible, input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { font-size: 14px; margin: 14px 2px; }
+.sheets { display: grid; gap: 20px; }
+.sheet { background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.08); padding: 3%; }
+.sheet svg { display: block; width: 100%; height: auto; }
+@media (max-width: 480px) { .actions { width: 100%; } .actions button { flex: 1; } kbd { display: none; } }
+
+@media print {
+  body { background: #fff; }
+  .bar, .foot, h1, .lede, .controls, .hint { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .sheets { display: block; }
+  .sheet { box-shadow: none; padding: 0; border-radius: 0; break-after: page; page-break-after: always; }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+}

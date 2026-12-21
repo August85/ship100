@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The browser itself blocks every network request except this page's own files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
   <title>Timestamp &amp; ID Decoder</title>
-  <meta name="description" content="Paste an epoch, ISO date, UUIDv7, ULID, Snowflake ID or JWT and see what's inside it, with times in your zone. Nothing leaves the browser.">
+  <meta name="description" content="Paste a Unix time, date, UUID, ULID, Snowflake ID or JWT and see what's inside it, with times in your zone. Nothing leaves the browser.">
   <meta property="og:title" content="Timestamp &amp; ID Decoder · Day 39 of Ship 100">
-  <meta property="og:description" content="Paste an epoch, ISO date, UUIDv7, ULID, Snowflake ID or JWT and see what's inside it, with times in your zone. Nothing leaves the browser.">
+  <meta property="og:description" content="Paste a Unix time, date, UUID, ULID, Snowflake ID or JWT and see what's inside it, with times in your zone. Nothing leaves the browser.">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>">
 </head>
 <body>
   <header class="bar">
@@ -17,10 +20,22 @@
 
   <main class="wrap">
     <h1>Timestamp &amp; ID Decoder</h1>
-    <p class="lede">Paste an epoch, ISO date, UUIDv7, ULID, Snowflake ID or JWT and see what's inside it, with times in your zone. Nothing leaves the browser.</p>
+    <p class="lede">Paste a Unix time, date, UUID, ULID, Snowflake ID or JWT and see what's inside it, with times in your zone. Nothing leaves the browser.</p>
 
-    <!-- The day's app goes here. -->
-    <section id="app" class="card"></section>
+    <section class="card" aria-label="Input">
+      <div class="field">
+        <label for="input">Timestamp, ID or token</label>
+        <textarea id="input" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. 1700000000" autofocus></textarea>
+      </div>
+      <div class="controls">
+        <div class="samples" id="samples" role="group" aria-label="Try an example"><span class="muted">Try:</span></div>
+        <button id="clear" type="button" hidden>Clear</button>
+      </div>
+      <label class="zone">Show times in <select id="zone"></select></label>
+    </section>
+
+    <p class="sr" id="status" role="status"></p>
+    <div id="result"></div>
   </main>
 
   <footer class="wrap foot">
